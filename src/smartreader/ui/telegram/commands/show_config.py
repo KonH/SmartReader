@@ -80,7 +80,7 @@ class TelegramShowConfigCommand(ShowConfigCommand):
                     if key_idx < 0 or key_idx >= len(fields):
                         continue
                     key, type_hint = fields[key_idx]
-                    current_val = section_data.get(key)
+                    current_val = self._field_value(section, section_data, key)
                     self._send_key_edit_prompt(sender_id, key, current_val, type_hint)
                     text_val = s.add_step_queue.get()
                     if text_val is None:
@@ -264,6 +264,7 @@ class TelegramShowConfigCommand(ShowConfigCommand):
                 [("inline", "SCORING", "cfg_sect:scoring")],
                 [("inline", "TELEGRAM UI", "cfg_sect:telegram_ui")],
                 [("inline", "TELEGRAM", "cfg_sect:telegram")],
+                [("inline", "LINK SUMMARY", "cfg_sect:link_summary")],
                 [("inline", "PIPELINE", "cfg_sect:pipeline")],
                 [("inline", "\u2716 Cancel", "cfg_cancel")],
             ],
@@ -275,7 +276,7 @@ class TelegramShowConfigCommand(ShowConfigCommand):
         fields = self.SECTION_FIELDS.get(section, [])
         lines = [f"\u2699 <b>{html.escape(section.upper())}</b>\n"]
         for i, (key, _) in enumerate(fields):
-            val = data.get(key)
+            val = self._field_value(section, data, key)
             val_str = f"<code>{html.escape(str(val))}</code>" if val is not None else "<i>(not set)</i>"
             lines.append(f"{i + 1}. <code>{html.escape(key)}</code> = {val_str}")
         text = "\n".join(lines)

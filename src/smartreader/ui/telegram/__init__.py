@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..._types import Callback
+from ...link_summary import configured_model, summarize_url
+from ...types.content import Content
 from ...types.params import UIParams
 from ...state import State
 from ..command import UICommand
@@ -39,6 +41,7 @@ from .common import (
     send_category_keyboard,
     _SESSION_PATH,
 )
+from .utils import format_link_summary_message
 from .pending_run import (
     MAX_RESUMES,
     give_up_message,
@@ -143,6 +146,10 @@ class TelegramUI(UI):
             s.current_sender_id = sender_id
             mode: str = item.get("mode", "ask")
 
+            if mode == "link":
+                self._summarize_link(app_state, sender_id, str(item.get("url") or ""))
+                continue
+
             title = _MODE_TO_TITLE.get(mode, "show")
             cmd = cmd_by_title.get(title)
             logger.info("telegram_ui: got trigger sender_id=%s mode=%r -> title=%r cmd=%s",
@@ -179,6 +186,40 @@ class TelegramUI(UI):
                     type(cmd).__name__, cat,
                 )
                 self._execute(cmd, app_state, sender_id, cat, int(item.get("resumes", 0)))
+
+    def _summarize_link(self, app_state: "AppState | None", sender_id: int, url: str) -> None:
+        s = self._shared
+        if app_state is None or app_state.config is None or app_state.secrets is None:
+            run_async(s, async_send_text(s, sender_id, "Link summary failed: not configured"))
+            return
+        run_async(s, async_send_text(s, sender_id, "Summarizing…"))
+        model = configured_model(app_state.config)
+        logger.info("telegram_ui: summarizing %s with %s", url, model)
+        outcome: list[tuple[bool, str, str]] = []
+
+        def on_done(ok: bool, err: str, content: Content) -> None:
+            if not ok:
+                outcome.append((False, err, ""))
+                return
+            outcome.append((
+                True, "",
+                format_link_summary_message(content.title or url, content.summary or "", url),
+            ))
+
+        try:
+            summarize_url(url, app_state.secrets, model, on_done)
+        except Exception as exc:
+            logger.exception("telegram_ui: link summary crashed")
+            run_async(s, async_send_text(s, sender_id, f"Link summary failed: {exc}"))
+            return
+        if not outcome:
+            run_async(s, async_send_text(s, sender_id, "Link summary failed: no result"))
+            return
+        ok, err, text = outcome[0]
+        if not ok:
+            run_async(s, async_send_text(s, sender_id, f"Link summary failed: {err}"))
+            return
+        run_async(s, async_send_text(s, sender_id, text, parse_mode="html"))
 
     @staticmethod
     def _execute(cmd: UICommand, app_state: "AppState | None", sender_id: int, cat: str | None, resumes: int) -> None:

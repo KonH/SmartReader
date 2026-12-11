@@ -16,6 +16,14 @@ def html_escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def format_link_summary_message(title: str, summary: str, url: str) -> str:
+    """Telegram HTML message for an on-demand link summary."""
+    title_html = html_escape((title or url).strip())
+    body = html_escape(summary.strip()[:3500])
+    href = html_escape(url).replace('"', "&quot;")
+    return f'<b>{title_html}</b>\n\n{body}\n\n<a href="{href}">source</a>'
+
+
 def md_to_html(text: str) -> str:
     """HTML-escape arbitrary text then convert common Markdown patterns to HTML tags.
 

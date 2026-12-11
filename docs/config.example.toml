@@ -187,6 +187,11 @@ controller_usernames  = ["yourusername"]  # Telegram usernames without @
 upvote_reaction       = "👍"
 downvote_reaction     = "👎"
 
+# Paste or share an http(s) URL to the bot — no command — to summarize that page.
+# Separate from pipeline stage models. Editable via CONFIG → LINK SUMMARY.
+[link_summary]
+model = "gpt-6-luna"
+
 # ── Telegram channel input (optional) ─────────────────────────────────────────
 # Enables reading from Telegram channels as content sources.
 #

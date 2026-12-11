@@ -11,6 +11,7 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
 from ..command import SharedUIState, UICommand, UICommandGroup
+from ...link_summary import DEFAULT_MODEL
 from ...types.app_state import AppStateData
 from ...types.content import Content
 from ...types.params import NewSourceParams
@@ -1016,6 +1017,13 @@ class ShowConfigCommand(UICommand, ABC):
             ("read_source_min_interval", "int"),
             ("read_source_max_interval", "int"),
         ],
+        "link_summary": [
+            ("model", "str"),
+        ],
+    }
+
+    SECTION_DEFAULTS: dict[str, dict[str, object]] = {
+        "link_summary": {"model": DEFAULT_MODEL},
     }
 
     STAGE_PARAMS: dict[str, list[tuple[str, object]]] = {
@@ -1088,6 +1096,14 @@ class ShowConfigCommand(UICommand, ABC):
         self._app_state.rebuild_pipeline(
             lambda ok, err: logger.error("show_config: reload error: %s", err) if not ok else None,
         )
+
+    def _field_value(self, section: str, data: dict, key: str) -> object:
+        val = data.get(key)
+        if val is None or (isinstance(val, str) and not val.strip()):
+            default = self.SECTION_DEFAULTS.get(section, {}).get(key)
+            if default is not None:
+                return default
+        return val
 
     @staticmethod
     def _coerce(value_str: str, type_hint: str) -> object:

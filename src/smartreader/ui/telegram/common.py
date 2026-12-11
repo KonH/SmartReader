@@ -6,6 +6,7 @@ import logging
 from pathlib import Path
 from typing import Callable
 
+from ...link_summary import bare_http_url
 from .state import TelegramSharedUIState
 from .utils import username
 
@@ -128,6 +129,22 @@ def send_category_keyboard(
     run_async(s, async_send_category_buttons(s, sender_id, options))
 
 
+def queue_shared_link(s: TelegramSharedUIState, sender: object, sender_id: int, text: str) -> bool:
+    """Queue a link summary when an idle controller sends a bare http(s) URL."""
+    if s.mode_state != "":
+        return False
+    url = bare_http_url(text)
+    if url is None:
+        return False
+    if not _is_controller(s, sender):
+        logger.info("telegram_ui: ignoring link from non-controller %s", username(sender))
+        return False
+    logger.info("telegram_ui: link summary %s from %s", url, username(sender))
+    save_last_chat(sender_id)
+    s.trigger_queue.put({"sender_id": sender_id, "mode": "link", "url": url})
+    return True
+
+
 def register_handlers(s: TelegramSharedUIState) -> None:
     """Register all event handlers on the already-created client."""
     from telethon import events  # type: ignore[import-untyped]
@@ -152,6 +169,10 @@ def register_handlers(s: TelegramSharedUIState) -> None:
     @client.on(events.NewMessage(incoming=True))
     async def on_add_message(event: object) -> None:  # type: ignore[type-arg]
         if s.mode_state == "":
+            if bare_http_url(event.raw_text) is None:  # type: ignore[attr-defined]
+                return
+            sender = await event.get_sender()  # type: ignore[attr-defined]
+            queue_shared_link(s, sender, event.sender_id, event.raw_text)  # type: ignore[attr-defined]
             return
         sender = await event.get_sender()  # type: ignore[attr-defined]
         if not _is_controller(s, sender):

@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from ..config import Config
     from ..input import Input
     from ..pipeline.adapter import PipelineAdapter
+    from ..secrets import Secrets
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +35,7 @@ class AppState:
         self.config = config
         self.pipeline = pipeline
         self.input = input
+        self.secrets: "Secrets | None" = None
         # Runtime (non-persisted) fields populated during pipeline execution
         self.categories: list[str] = []
         self.active_source_ids: list[str] = []

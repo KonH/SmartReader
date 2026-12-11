@@ -109,6 +109,7 @@ Full annotated example: [`docs/config.example.toml`](docs/config.example.toml).
 | `[[pipeline]]` | Ordered processing stages (see [Pipeline Stages](#pipeline-stages)) |
 | `[telegram_ui]` | Telegram Bot UI (optional, off by default) |
 | `[telegram]` | Telegram channel input (optional, off by default) |
+| `[link_summary]` | Model used when a URL is pasted to the Telegram bot |
 | `[[sources.<name>]]` | One block per content source |
 
 ### Sources

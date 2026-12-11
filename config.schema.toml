@@ -114,6 +114,13 @@ n = 5
 # prompt         = "..."           # optional: override global openai_merge_prompt
 # cluster_prompt = "..."           # optional: override global openai_cluster_prompt
 
+# ── On-demand link summary (Telegram) ─────────────────────────────────────────
+# Paste or share an http(s) URL to the bot, with no command, to summarize that page.
+# This model is separate from pipeline stage models.
+# Editable at runtime via CONFIG → LINK SUMMARY.
+# [link_summary]
+# model = "gpt-6-luna"
+
 # ── Telegram Bot UI (optional) ────────────────────────────────────────────────
 # Set active = true to receive content via a Telegram bot instead of the terminal.
 # Credentials are loaded from environment variables (see .env.example):

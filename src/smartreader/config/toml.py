@@ -45,6 +45,9 @@ _DEFAULTS: dict = {
             "all", "also", "just", "more", "new", "now", "one", "other", "over", "said", "such",
         ],
     },
+    "link_summary": {
+        "model": "gpt-6-luna",
+    },
     "pipeline": [
         {"type": "keyword_score", "common_weight": 1.0, "category_weight": 1.5},
         {"type": "top_n", "n": 10},

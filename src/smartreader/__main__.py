@@ -138,6 +138,7 @@ def main() -> None:
         pipeline=pipeline,
         input=source_reader,
     )
+    app_state.secrets = secrets
 
     # Instantiate only commands that the UI supports and that are in our known set
     ui_cmd_types = ui.get_commands()
