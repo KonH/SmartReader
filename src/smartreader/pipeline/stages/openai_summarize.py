@@ -22,7 +22,7 @@ class OpenAISummarizeStage(PipelineStage):
         on_circuit_trip: Callable[[str], None] | None = None,
     ) -> None:
         prompt = entry.get("prompt", "") or global_prompt
-        model = entry.get("model", "gpt-4o-mini")
+        model = entry.get("model", "gpt-6-luna")
         self._inner = OpenAISummarize(
             secrets=secrets,
             prompt=prompt,

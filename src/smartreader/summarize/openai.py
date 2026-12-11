@@ -22,7 +22,7 @@ class OpenAISummarize(Summarize):
         self,
         secrets: Secrets,
         prompt: str = _DEFAULT_PROMPT,
-        model: str = "gpt-4o-mini",
+        model: str = "gpt-6-luna",
         max_repeat_count: int = 3,
         on_circuit_trip: Callable[[str], None] | None = None,
     ) -> None:

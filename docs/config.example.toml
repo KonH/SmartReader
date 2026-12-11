@@ -136,7 +136,7 @@ n    = 150                    # Limit items before the expensive LLM call
 
 [[pipeline]]
 type         = "openai_score"
-model        = "gpt-4o-mini"
+model        = "gpt-6-luna"
 score_factor = 150.0          # Score range: [-150, +150]
 
 [[pipeline]]
@@ -154,11 +154,11 @@ n    = 30
 
 [[pipeline]]
 type  = "merge_content"       # Cluster and merge near-duplicate articles
-model = "gpt-4o-mini"
+model = "gpt-6-luna"
 
 [[pipeline]]
 type  = "openai_summarize"    # Summarize each (possibly merged) item
-model = "gpt-4o-mini"
+model = "gpt-6-luna"
 
 [[pipeline]]
 type  = "trim"

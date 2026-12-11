@@ -40,7 +40,7 @@ class MergeContentStage(PipelineStage):
         on_circuit_trip: Callable[[str], None] | None = None,
     ) -> None:
         self._secrets = secrets
-        self._model: str = entry.get("model", "gpt-4o-mini")
+        self._model: str = entry.get("model", "gpt-6-luna")
         self._merge_prompt: str = entry.get("prompt", "") or global_merge_prompt or _DEFAULT_MERGE_PROMPT
         self._cluster_prompt: str = entry.get("cluster_prompt", "") or global_cluster_prompt or _CLUSTER_PROMPT
         self._max_repeat_count = max_repeat_count

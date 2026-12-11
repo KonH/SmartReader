@@ -1020,16 +1020,16 @@ class ShowConfigCommand(UICommand, ABC):
 
     STAGE_PARAMS: dict[str, list[tuple[str, object]]] = {
         "keyword_score": [("common_weight", 1.0), ("category_weight", 1.5)],
-        "openai_score": [("score_factor", 1.0), ("model", "gpt-4o-mini"), ("prompt", ""), ("interests_prompt", "")],
+        "openai_score": [("score_factor", 1.0), ("model", "gpt-6-luna"), ("prompt", ""), ("interests_prompt", "")],
         "shuffle": [("noise_factor", 1.0)],
         "summarize": [],
-        "openai_summarize": [("model", "gpt-4o-mini"), ("prompt", "")],
+        "openai_summarize": [("model", "gpt-6-luna"), ("prompt", "")],
         "trim": [("lines", 0), ("chars", 0)],
         "top_n": [("n", 5)],
         "threshold": [("threshold", 0.0)],
         "normalize_score": [("normalized_min", 0.0), ("normalized_max", 1.0)],
         "ban": [],
-        "merge_content": [("model", "gpt-4o-mini"), ("prompt", ""), ("cluster_prompt", "")],
+        "merge_content": [("model", "gpt-6-luna"), ("prompt", ""), ("cluster_prompt", "")],
     }
 
     def __init__(self, app_state: "AppState", shared_ui_state: SharedUIState) -> None:

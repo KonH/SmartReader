@@ -84,7 +84,7 @@ class OpenAIScoring(Scoring):
         self._channel_prompts: dict[str, str] = _str_prompt_map(entry.get("channel_prompts"))
         self._interests_prompt: str = entry.get("interests_prompt", _DEFAULT_INTERESTS_PROMPT)
         self._score_factor: float = float(entry.get("score_factor", 1.0))
-        self._model: str = entry.get("model", "gpt-4o-mini")
+        self._model: str = entry.get("model", "gpt-6-luna")
         self._summary: str = ""
         self._pending: list[dict] = []
         self._max_repeat_count = max_repeat_count

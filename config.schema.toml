@@ -60,7 +60,7 @@ n = 10                # Max items to pass to the next stage
 # Falls back to mock (no-op) if using the plain "summarize" type.
 # [[pipeline]]
 # type   = "openai_summarize"
-# model  = "gpt-4o-mini"   # OpenAI model ID
+# model  = "gpt-6-luna"    # OpenAI model ID
 # prompt = "..."           # optional: override global openai_summarize_prompt
 
 # Summarize — calls the mock Summarize implementation (no-op, for testing)
@@ -80,7 +80,7 @@ n = 10                # Max items to pass to the next stage
 # [[pipeline]]
 # type         = "openai_score"
 # score_factor = 1.0           # score range: [-score_factor, +score_factor]
-# model        = "gpt-4o-mini" # OpenAI model ID
+# model        = "gpt-6-luna"  # OpenAI model ID
 # prompt       = "..."         # optional: override global openai_prompt
 
 # Normalize score — rescales scores per-category to a target range, leveling
@@ -110,7 +110,7 @@ n = 5
 # Requires OPENAI_API_KEY environment variable.
 # [[pipeline]]
 # type           = "merge_content"
-# model          = "gpt-4o-mini"   # OpenAI model ID (used for both clustering and merging)
+# model          = "gpt-6-luna"    # OpenAI model ID (used for both clustering and merging)
 # prompt         = "..."           # optional: override global openai_merge_prompt
 # cluster_prompt = "..."           # optional: override global openai_cluster_prompt
 
