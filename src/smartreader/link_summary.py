@@ -19,8 +19,10 @@ from .types.content import Content
 DEFAULT_MODEL = "gpt-6-luna"
 
 _PROMPT = """\
-Summarize the following web page in a few concise sentences.
-Cover the main points. Reply with ONLY the summary text."""
+Summarize the following web page using only its most important information.
+Use 1-3 short bullets, one sentence each, at most 60 words total.
+Start every bullet with "- ". Omit titles, headings, introductions, and minor details.
+Reply with ONLY the Markdown bullet list, without code fences."""
 
 _BARE_URL = re.compile(r"^https?://\S+$", re.IGNORECASE)
 _MAX_BYTES = 1_000_000

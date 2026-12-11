@@ -16,12 +16,11 @@ def html_escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def format_link_summary_message(title: str, summary: str, url: str) -> str:
+def format_link_summary_message(summary: str, url: str) -> str:
     """Telegram HTML message for an on-demand link summary."""
-    title_html = html_escape((title or url).strip())
     body = html_escape(summary.strip()[:3500])
     href = html_escape(url).replace('"', "&quot;")
-    return f'<b>{title_html}</b>\n\n{body}\n\n<a href="{href}">source</a>'
+    return f'{body}\n\n<a href="{href}">source</a>'
 
 
 def md_to_html(text: str) -> str:
@@ -33,15 +32,12 @@ def md_to_html(text: str) -> str:
     Single-star italic is intentionally skipped to avoid false positives.
     """
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    # [link text](https://...) → <a href="...">link text</a>  (full, well-formed links)
     text = re.sub(r'\[([^\]\n]+)\]\((https?://[^\)\s]+)\)', r'<a href="\2">\1</a>', text)
     # Truncated/unclosed [text](https://... without closing ) → just show link text
     text = re.sub(r'\[([^\]\n]+)\]\(https?://[^\)\s]*', r'\1', text)
-    # **bold** → <b>bold</b>
     text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
     # Strip remaining unmatched ** (e.g. unclosed bold markers from channel authors)
     text = text.replace('**', '')
-    # `code` → <code>code</code>
     text = re.sub(r'`([^`\n]+)`', r'<code>\1</code>', text)
     return text
 

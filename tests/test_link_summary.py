@@ -25,7 +25,6 @@ from smartreader.ui.telegram import TelegramUI
 from smartreader.ui.telegram import common
 from smartreader.ui.telegram.commands.show_config import TelegramShowConfigCommand
 from smartreader.ui.telegram.state import TelegramSharedUIState
-from smartreader.ui.telegram.utils import format_link_summary_message
 
 
 class KeySecrets(Secrets):
@@ -201,7 +200,7 @@ def test_ui_sends_summary_with_configured_model(tmp_path, monkeypatch) -> None:
         seen["model"] = model
         callback(True, "", Content(
             id=url, title="Hello & Co", body="body", source_id="link",
-            source_type="link", published_ts=0.0, summary="A <short> summary.", url=url,
+            source_type="link", published_ts=0.0, summary="- A <short> summary.\n- Another key point.", url=url,
         ))
 
     monkeypatch.setattr("smartreader.ui.telegram.run_async", lambda _s, coro: coro.close())
@@ -212,11 +211,11 @@ def test_ui_sends_summary_with_configured_model(tmp_path, monkeypatch) -> None:
     assert sent[0] == ("Summarizing…", None)
     assert seen["model"] == "gpt-test-model"
     assert sent[1][1] == "html"
-    assert sent[1][0] == format_link_summary_message(
-        "Hello & Co", "A <short> summary.", "https://example.com/a",
+    assert sent[1][0] == (
+        "- A &lt;short&gt; summary.\n- Another key point.\n\n"
+        '<a href="https://example.com/a">source</a>'
     )
-    assert "<short>" not in sent[1][0]
-    assert "&lt;short&gt;" in sent[1][0]
+    assert "Hello" not in sent[1][0]
 
 
 def test_ui_reports_summary_failure(tmp_path, monkeypatch) -> None:

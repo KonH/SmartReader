@@ -109,7 +109,6 @@ class TelegramUI(UI):
             logger.info("telegram_ui inactive — loop returns immediately")
             return
 
-        # Get app_state from ShowContentCommand
         app_state = None
         for cmd in commands:
             if isinstance(cmd, ShowContentCommand):
@@ -127,7 +126,6 @@ class TelegramUI(UI):
             _resume_interrupted_run(s, app_state._state)
 
         while True:
-            # Refresh categories
             categories: list[str] = []
             if app_state is not None and app_state.config is not None:
                 cats_result: list[list[str]] = [[]]
@@ -177,7 +175,6 @@ class TelegramUI(UI):
                 logger.info("telegram_ui: executing %s (category=%r)", type(cmd).__name__, cat)
                 self._execute(cmd, app_state, sender_id, cat, 0)
             else:
-                # Automated / cron trigger — optional category from schedule
                 cat = item.get("category")
                 if app_state is not None:
                     app_state.trigger_category = cat
@@ -203,7 +200,7 @@ class TelegramUI(UI):
                 return
             outcome.append((
                 True, "",
-                format_link_summary_message(content.title or url, content.summary or "", url),
+                format_link_summary_message(content.summary or "", url),
             ))
 
         try:
@@ -242,7 +239,6 @@ class TelegramUI(UI):
         s.loop.call_soon_threadsafe(s.loop.stop)
         s.thread.join(timeout=5)
 
-    # ── Internal init ──────────────────────────────────────────────────────────
 
     def _do_initialize(self, callback: Callback) -> None:
         import tomllib
